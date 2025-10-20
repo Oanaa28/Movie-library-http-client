@@ -1,21 +1,18 @@
-# Python + Flask makefile
+PROGRAM := client
+CSOURCES := client.c requests.c helper.c buffer.c parson.c
+CFLAGS := -Wall -Wextra
 
-VENV = .venv
-VENV_PYTHON3 = $(VENV)/bin/python3
+.PHONY: all build run clean
 
-ADMIN ?= test:testpass
-PROGRAM ?= ../client
+all: build
 
-all: venv deps
+build: $(PROGRAM)
 
-venv: $(VENV_PYTHON3)
-$(VENV_PYTHON3):
-	python3 -m venv "$(VENV)"
+$(PROGRAM): $(CSOURCES)
+	gcc $(CFLAGS) -o $@ $(CSOURCES)
 
-deps: venv
-	$(VENV_PYTHON3) -m pip install -r requirements.txt
+run: build
+	./$(PROGRAM)
 
-A ?= --debug --admin "$(ADMIN)"
-run:
-	$(VENV_PYTHON3) checker.py $(PROGRAM) $(A)
-
+clean:
+	rm -f $(PROGRAM)
